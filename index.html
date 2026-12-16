@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Experiment monitor</title>
+<style>
+:root {
+  --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink2: #666666; --grid: #e7e7e7; --axis: #c2c2c2;
+  --blue: #257de0; --good: #0aac23; --good-text: #006c10; --warn: #fbb315; --crit: #dc3c3d; --tint: #eef5fe;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink2: #9c9c9c; --grid: #303030; --axis: #474747;
+    --blue: #338ced; --good-text: #53c556; --tint: #16263a; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 1040px; margin: 0 auto; padding: 16px 14px 60px; }
+h1 { font-size: 22px; margin: 0; }
+h2 { font-size: 16px; margin: 28px 0 10px; }
+h3 { font-size: 14px; margin: 18px 0 8px; color: var(--ink2); font-weight: 600; }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+.sub { color: var(--ink2); font-size: 13px; }
+.num { font-variant-numeric: tabular-nums; }
+.card { background: var(--surface); border: 1px solid var(--grid); border-radius: 10px; padding: 12px 14px; }
+.tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px; }
+@media (min-width: 720px) { .tiles { grid-template-columns: repeat(4, 1fr); } }
+.tile .big { font-size: 28px; font-weight: 650; line-height: 1.15; }
+.tile .lab { color: var(--ink2); font-size: 13px; }
+.st { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; font-size: 13px; }
+.st i { width: 16px; height: 16px; border-radius: 50%; display: inline-grid; place-items: center; font-style: normal;
+  font-size: 10px; font-weight: 700; color: #fff; flex: none; }
+.st.good i { background: var(--good); } .st.warn i { background: var(--warn); color: #0b0b0b; }
+.st.crit i { background: var(--crit); } .st.run i { background: var(--blue); } .st.idle i { background: var(--axis); }
+.banner { border-left: 4px solid var(--crit); margin-top: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.job { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 10px 0; border-top: 1px solid var(--grid); }
+.job:first-child { border-top: 0; padding-top: 2px; } .job:last-child { padding-bottom: 2px; }
+.job .name { font-weight: 600; overflow-wrap: anywhere; }
+.job .meta { grid-column: 1 / -1; color: var(--ink2); font-size: 13px; }
+.meter { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--grid); overflow: hidden; margin-top: 4px; }
+.meter b { display: block; height: 100%; background: var(--blue); border-radius: 3px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--grid); border-radius: 8px; padding: 4px 8px; background: var(--surface); font-size: 13px; display: flex; gap: 8px; align-items: center; }
+.run { margin-top: 10px; }
+.run .say { margin-top: 6px; font-size: 13px; color: var(--ink2); overflow-wrap: anywhere; border-left: 2px solid var(--grid); padding-left: 8px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { padding: 6px 10px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--grid); }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--ink2); font-weight: 600; font-size: 12.5px; }
+tr.group td { background: var(--page); font-weight: 600; font-size: 12.5px; color: var(--ink2); text-align: left; }
+tr.agent td { background: var(--tint); font-weight: 600; }
+tr.best td.main { font-weight: 700; }
+tr.invalid td { color: var(--ink2); }
+.tag { font-size: 11px; border: 1px solid var(--axis); border-radius: 4px; padding: 0 4px; margin-left: 6px; color: var(--ink2); font-weight: 500; }
+details { margin-top: 8px; } summary { cursor: pointer; color: var(--ink2); font-size: 13px; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; margin: 8px 0 0; }
+.entry { border-top: 1px solid var(--grid); padding: 8px 0; } .entry:first-child { border-top: 0; padding-top: 0; }
+.empty { color: var(--ink2); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="head">
+    <h1 id="title">Experiment monitor</h1>
+    <div><span id="live" class="st idle"><i>…</i><span>Loading</span></span> <span id="updated" class="sub num"></span></div>
+  </div>
+  <div id="app"><p class="empty">Loading the latest status…</p></div>
+</main>
+<script>
+const REPO = 'jackjyzhang/exp-monitor';
+let doc = null, fetchedOk = 0;
+const $ = (tag, attrs, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) { if (k === 'class') e.className = v; else if (k === 'style') e.style.cssText = v; else e.setAttribute(k, v); }
+  for (const k of kids.flat()) if (k != null && k !== false) e.append(k.nodeType ? k : String(k));
+  return e;
+};
+const dur = s => { if (s == null) return '–'; s = Math.max(0, Math.round(s)); const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+  return d ? `${d}d ${h}h` : h ? `${h}h ${String(m).padStart(2, '0')}m` : m ? `${m} min` : `${s}s`; };
+const ago = t => t ? dur(Date.now() / 1000 - t) + ' ago' : '–';
+const clock = t => t ? new Date(t * 1000).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '–';
+const status = (kind, icon, label) => $('span', { class: 'st ' + kind }, $('i', {}, icon), $('span', {}, label));
+const jobStatus = s => s === 'RUNNING' ? status('run', '▶', 'Running') : s === 'PENDING' ? status('warn', '…', 'Pending')
+  : s === 'COMPLETED' ? status('good', '✓', 'Completed') : s === 'COMPLETING' ? status('run', '▶', 'Completing')
+  : status('crit', '✕', s.charAt(0) + s.slice(1).toLowerCase().replace(/_/g, ' '));
+const fmt = (v, c) => { if (v == null) return '–'; if (typeof v !== 'number') return String(v);
+  v *= c.scale || 1; return v.toLocaleString('en-US', { minimumFractionDigits: c.digits ?? 2, maximumFractionDigits: c.digits ?? 2 }); };
+
+function jobRow(j, lag) {
+  const running = j.state === 'RUNNING', el = running && j.elapsed != null ? j.elapsed + lag : j.elapsed;
+  const meta = [j.partition, running ? j.where : null, j.gpu, `${j.cpus} CPU`, j.mem, `job ${j.id}`].filter(Boolean).join(' · ');
+  return $('div', { class: 'job' },
+    $('div', { class: 'name' }, j.name), jobStatus(j.state),
+    $('div', { class: 'meta num' }, running ? `${dur(el)} of ${dur(j.limit)}` + (j.limit ? ` · ${dur(j.limit - el)} left` : '')
+      : `waiting ${dur(Date.now() / 1000 - j.submitted)} · ${j.where}`),
+    $('div', { class: 'meta' }, meta),
+    running && j.limit ? $('div', { class: 'meter', title: `${Math.round(100 * el / j.limit)}% of the time limit` }, $('b', { style: `width:${Math.min(100, 100 * el / j.limit).toFixed(1)}%` })) : null);
+}
+
+function runState(name, runs, jobs) {
+  const r = runs.find(x => x.name === name);
+  if (!r) return { r, node: status('idle', '·', 'Not started') };
+  if (r.status === 'running') return { r, node: status('run', '▶', 'Running') };
+  if (r.status === 'void') return { r, node: status('crit', '✕', 'Void (usage limit)') };
+  return { r, node: r.scored ? status('good', '✓', 'Scored') : status('warn', '…', 'Finished, not scored') };
+}
+
+function experiment(e, lag) {
+  const box = $('section', {}, $('h2', {}, e.name));
+  if (e.note) box.append($('p', { class: 'sub', style: 'margin:-4px 0 10px' }, e.note));
+  const runs = e.agent_runs || [], names = [...new Set([...(e.planned || []), ...runs.map(r => r.name)])];
+  if (names.length) {
+    const done = runs.filter(r => r.status === 'finished').length, live = runs.filter(r => r.status === 'running').length;
+    const scored = runs.filter(r => r.scored).length, total = (e.planned || []).length;
+    box.append($('h3', {}, `Agent runs: ${done} finished${total ? ' of ' + total + ' planned' : ''}, ${live} running, ${scored} scored`));
+    box.append($('div', { class: 'chips' }, names.map(n => $('div', { class: 'chip' }, $('span', { class: 'num' }, n), runState(n, runs).node))));
+    for (const r of runs.filter(r => r.status === 'running')) {
+      const quiet = Date.now() / 1000 - r.last_activity;
+      box.append($('div', { class: 'card run' },
+        $('div', { class: 'head' }, $('b', {}, r.name), $('span', { class: 'sub num' }, `started ${ago(r.started)} · ${r.turns} turns · last activity ${ago(r.last_activity)}`)),
+        quiet > 1800 ? $('div', { style: 'margin-top:6px' }, status('warn', '!', `No transcript activity for ${dur(quiet)}`)) : null,
+        r.sandbox_fail ? $('div', { style: 'margin-top:6px' }, status('crit', '✕', `${r.sandbox_fail} sandbox check(s) failed`)) : null,
+        r.last_text ? $('div', { class: 'say' }, 'Agent’s latest note: ' + r.last_text) : null));
+    }
+    const fin = runs.filter(r => r.status !== 'running');
+    if (fin.length) {
+      const t = $('table', {}, $('tr', {}, ['Run', 'Minutes', 'Turns', 'Cost', 'Ended', 'Status'].map(h => $('th', {}, h))));
+      for (const r of fin) t.append($('tr', {}, $('td', {}, r.name), $('td', { class: 'num' }, r.minutes != null ? r.minutes.toFixed(0) : '–'),
+        $('td', { class: 'num' }, r.turns ?? '–'), $('td', { class: 'num' }, r.cost_usd != null ? '$' + r.cost_usd.toFixed(2) : '–'),
+        $('td', { class: 'num' }, clock(r.ended)), $('td', {}, runState(r.name, runs).node, r.timed_out ? $('span', { class: 'tag' }, 'timed out') : null)));
+      box.append($('h3', {}, 'Finished agent runs'), $('div', { class: 'card scroll' }, t));
+    }
+  }
+  const rows = e.results || [], cols = e.columns || [];
+  if (rows.length) {
+    const main = e.sort_by || (cols[0] || {}).key, t = $('table', {}, $('tr', {}, $('th', {}, 'Method'), cols.map(c => $('th', {}, c.label))));
+    const ref = e.reference, refRow = ref && rows.find(r => r[ref.key] != null);
+    if (refRow) t.append($('tr', {}, $('td', {}, ref.label), cols.map(c => $('td', { class: 'num' + (c.key === main ? ' main' : '') }, c.key === ref.column ? fmt(refRow[ref.key], c) : '–'))));
+    const groups = [...new Set(rows.map(r => e.group_by ? r[e.group_by] : ''))].sort().reverse();
+    for (const g of groups) {
+      const rs = rows.filter(r => (e.group_by ? r[e.group_by] : '') === g).sort((a, b) => (a[main] ?? Infinity) - (b[main] ?? Infinity));
+      if (e.group_by) t.append($('tr', { class: 'group' }, $('td', { colspan: cols.length + 1 }, `${e.group_by}: ${g}`)));
+      const best = rs.find(r => r.valid !== false);
+      for (const r of rs) t.append($('tr', { class: [r.agent ? 'agent' : '', r === best ? 'best' : '', r.valid === false ? 'invalid' : ''].join(' ') },
+        $('td', {}, r.name, r.agent ? $('span', { class: 'tag' }, 'agent') : null, r === best ? $('span', { class: 'tag' }, 'best valid') : null),
+        cols.map(c => $('td', { class: 'num' + (c.key === main ? ' main' : '') }, typeof r[c.key] === 'boolean'
+          ? (r[c.key] ? status('good', '✓', 'Valid') : status('crit', '✕', 'Invalid')) : fmt(r[c.key], c)))));
+    }
+    const newest = Math.max(...rows.map(r => r.mtime || 0));
+    box.append($('h3', {}, `Results: ${rows.length} scored, newest ${ago(newest)}`), $('div', { class: 'card scroll' }, t));
+  }
+  const pat = e.job_pattern ? new RegExp(e.job_pattern) : null, mine = pat ? doc.jobs.filter(j => pat.test(j.name)) : [];
+  if (mine.length) box.append($('h3', {}, 'Jobs of this experiment in the queue'), $('div', { class: 'card' }, mine.map(j => jobRow(j, lag))));
+  return box;
+}
+
+function render() {
+  if (!doc) return;
+  const now = Date.now() / 1000, age = now - doc.generated, lag = Math.max(0, age), stale = age > Math.max(600, 4 * (doc.interval || 120));
+  document.getElementById('title').textContent = doc.title || 'Experiment monitor';
+  const live = document.getElementById('live');
+  live.replaceWith(Object.assign(stale ? status('crit', '!', 'Stale') : status('good', '✓', 'Live'), { id: 'live' }));
+  document.getElementById('updated').textContent = `updated ${dur(age)} ago (${clock(doc.generated)})`;
+  const app = $('div', { id: 'app' }), sup = doc.supervisor;
+  if (stale) app.append($('div', { class: 'card banner' }, `No update from the cluster for ${dur(age)}. The collector loop is probably not running (it runs inside the supervisor job).`));
+  const run = doc.jobs.filter(j => j.state === 'RUNNING'), pend = doc.jobs.filter(j => j.state === 'PENDING');
+  const bad = doc.finished.filter(j => j.state !== 'COMPLETED');
+  const tile = (big, lab, extra) => $('div', { class: 'card tile' }, $('div', { class: 'big num' }, big), $('div', { class: 'lab' }, lab), extra ? $('div', { style: 'margin-top:4px' }, extra) : null);
+  const lastWake = sup && sup.wakes && sup.wakes[0];
+  app.append($('div', { class: 'tiles' },
+    tile(run.length, 'Jobs running'), tile(pend.length, 'Jobs pending'),
+    tile(doc.finished.length, 'Jobs ended in the last 24 h', bad.length ? status('crit', '✕', `${bad.length} not completed`) : status('good', '✓', 'All completed')),
+    sup ? tile(lastWake ? dur(now - lastWake.started) : '–', 'Since the supervisor last woke',
+      sup.done ? status('idle', '■', 'Supervisor stopped (DONE)') : sup.job ? status('good', '✓', `Supervisor ${sup.job.state.toLowerCase()}`) : status('crit', '✕', 'Supervisor job not in the queue')) : null));
+  if (sup && sup.needs_user) app.append($('div', { class: 'card banner' }, $('b', {}, 'The supervisor needs a decision from you (NEEDS_USER.md)\n'), sup.needs_user));
+  app.append($('h2', {}, `Queue: ${doc.jobs.length} job${doc.jobs.length === 1 ? '' : 's'}`),
+    doc.jobs.length ? $('div', { class: 'card' }, [...run, ...pend, ...doc.jobs.filter(j => !run.includes(j) && !pend.includes(j))].map(j => jobRow(j, lag)))
+      : $('p', { class: 'empty' }, 'Nothing is queued or running.'));
+  for (const e of doc.experiments || []) app.append(experiment(e, lag));
+  if (sup && sup.entries && sup.entries.length) {
+    app.append($('h2', {}, 'Supervisor log (newest first)'), $('div', { class: 'card' }, sup.entries.map((x, i) => {
+      const first = x.split('\n')[0];
+      return $('div', { class: 'entry' }, i === 0 ? $('pre', { style: 'margin:0' }, x) : $('details', { style: 'margin:0' }, $('summary', {}, first.slice(0, 140) + (first.length > 140 ? '…' : '')), $('pre', {}, x)));
+    })));
+  }
+  if (doc.finished.length) {
+    const t = $('table', {}, $('tr', {}, ['Job', 'Status', 'Ran for', 'Ended', 'Where'].map(h => $('th', {}, h))));
+    for (const j of doc.finished) t.append($('tr', {}, $('td', {}, j.name), $('td', {}, jobStatus(j.state)), $('td', { class: 'num' }, dur(j.elapsed)),
+      $('td', { class: 'num' }, clock(j.ended)), $('td', {}, `${j.partition} · ${j.node}`)));
+    const d = $('details', bad.length ? { open: '' } : {}, $('summary', {}, `Show ${doc.finished.length} jobs`), $('div', { class: 'card scroll', style: 'margin-top:8px' }, t));
+    app.append($('h2', {}, 'Jobs ended in the last 24 hours'), d);
+  }
+  const open = [...document.querySelectorAll('#app details')].map(d => d.open), y = scrollY;
+  document.getElementById('app').replaceWith(app);
+  [...document.querySelectorAll('#app details')].forEach((d, i) => { if (open[i] != null) d.open = open[i]; });
+  scrollTo(0, y);
+}
+
+async function load() {
+  const src = new URLSearchParams(location.search).get('src');
+  const urls = src ? [src] : [`https://api.github.com/repos/${REPO}/contents/status.json?ref=data`,
+    `https://raw.githubusercontent.com/${REPO}/data/status.json?t=${Date.now()}`];
+  for (const u of urls) {
+    try {
+      const r = await fetch(u, { cache: 'no-cache', headers: u.includes('api.github.com') ? { Accept: 'application/vnd.github.raw+json' } : {} });
+      if (!r.ok) continue;
+      const d = await r.json();
+      if (!doc || d.generated >= doc.generated) doc = d;
+      fetchedOk = Date.now(); render(); return;
+    } catch (e) { /* try the next source */ }
+  }
+  if (!doc) document.getElementById('app').replaceChildren($('p', { class: 'empty' }, 'Could not load the status file. Retrying…'));
+}
+load();
+setInterval(() => { if (!document.hidden) load(); }, 90000);
+setInterval(() => { if (!document.hidden && !document.querySelector('details[open] :hover')) render(); }, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - fetchedOk > 60000) load(); });
+</script>
+</body>
+</html>
