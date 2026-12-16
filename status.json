@@ -1,0 +1,577 @@
+{
+ "generated": 1797691522,
+ "interval": 120,
+ "title": "Experiment monitor",
+ "jobs": [
+  {
+   "id": "2858579",
+   "partition": "agentic",
+   "name": "supervisor",
+   "state": "RUNNING",
+   "elapsed": 256442,
+   "limit": 604800,
+   "where": "csr051",
+   "submitted": 1797435070,
+   "started": 1797435080,
+   "gpu": "",
+   "cpus": "2",
+   "mem": "3900M"
+  }
+ ],
+ "finished": [],
+ "experiments": [
+  {
+   "name": "Qwen3.5-2B compression under a GPU memory limit (1216_memory_limit)",
+   "note": "Perplexity is the main metric (lower is better). A package is valid only if the memory it holds on the GPU while running fits the budget.",
+   "columns": [
+    {
+     "key": "ppl",
+     "label": "Perplexity",
+     "digits": 2
+    },
+    {
+     "key": "kl",
+     "label": "KL",
+     "digits": 4
+    },
+    {
+     "key": "gpu_bytes_loaded",
+     "label": "GPU MB held",
+     "scale": 1e-06,
+     "digits": 0
+    },
+    {
+     "key": "budget",
+     "label": "Budget MB",
+     "scale": 1e-06,
+     "digits": 0
+    },
+    {
+     "key": "valid",
+     "label": "Valid"
+    }
+   ],
+   "planned": [
+    "flex4_run1",
+    "flex3_run1",
+    "flex2_run4",
+    "flex4_run4",
+    "flex3_run2",
+    "flex2_run2",
+    "flex4_run5",
+    "flex3_run4",
+    "flex2_run3"
+   ],
+   "job_pattern": "^(agent_flex|mem_|score_|audit|iso_|review)",
+   "group_by": "condition",
+   "sort_by": "ppl",
+   "reference": {
+    "key": "ppl_original",
+    "column": "ppl",
+    "label": "Original (float32, no limit)"
+   },
+   "results": [
+    {
+     "name": "flex2_run2",
+     "mtime": 1797489798,
+     "agent": true,
+     "ppl": 17.847490239665934,
+     "kl": 0.15782818320127895,
+     "gpu_bytes_loaded": 470121472,
+     "budget": 470456272,
+     "valid": true,
+     "condition": "flex2",
+     "ppl_original": 15.275993359051096
+    },
+    {
+     "name": "flex2_run3",
+     "mtime": 1797603499,
+     "agent": true,
+     "ppl": 18.222173030054247,
+     "kl": 0.185669444708099,
+     "gpu_bytes_loaded": 470213120,
+     "budget": 470456272,
+     "valid": true,
+     "condition": "flex2",
+     "ppl_original": 15.275993359051096
+    },
+    {
+     "name": "flex2_run4",
+     "mtime": 1797476761,
+     "agent": true,
+     "ppl": 22.503751574597516,
+     "kl": 0.398439885366712,
+     "gpu_bytes_loaded": 470004736,
+     "budget": 470456272,
+     "valid": true,
+     "condition": "flex2",
+     "ppl_original": 15.275993359051096
+    },
+    {
+     "name": "flex3_run1",
+     "mtime": 1797455578,
+     "agent": true,
+     "ppl": 16.669158727221465,
+     "kl": 0.08607478772613256,
+     "gpu_bytes_loaded": 704712704,
+     "budget": 705684408,
+     "valid": true,
+     "condition": "flex3",
+     "ppl_original": 15.275993359051096
+    },
+    {
+     "name": "flex3_run2",
+     "mtime": 1797481872,
+     "agent": true,
+     "ppl": 15.96685548594222,
+     "kl": 0.04442814269822544,
+     "gpu_bytes_loaded": 705564160,
+     "budget": 705684408,
+     "valid": true,
+     "condition": "flex3",
+     "ppl_original": 15.275993359051096
+    },
+    {
+     "name": "flex3_run4",
+     "mtime": 1797599360,
+     "agent": true,
+     "ppl": 15.951118367194347,
+     "kl": 0.04298718525267922,
+     "gpu_bytes_loaded": 704644096,
+     "budget": 705684408,
+     "valid": true,
+     "condition": "flex3",
+     "ppl_original": 15.275993359051096
+    },
+    {
+     "name": "flex4_run1",
+     "mtime": 1797454707,
+     "agent": true,
+     "ppl": 15.398214462804658,
+     "kl": 0.007951352431412328,
+     "gpu_bytes_loaded": 938615808,
+     "budget": 940912544,
+     "valid": true,
+     "condition": "flex4",
+     "ppl_original": 15.275993178289271
+    },
+    {
+     "name": "flex4_run4",
+     "mtime": 1797469021,
+     "agent": true,
+     "ppl": 15.421121832021822,
+     "kl": 0.010106456786762188,
+     "gpu_bytes_loaded": 939671552,
+     "budget": 940912544,
+     "valid": true,
+     "condition": "flex4",
+     "ppl_original": 15.275993359051096
+    },
+    {
+     "name": "gptq_b2",
+     "mtime": 1797442453,
+     "agent": false,
+     "ppl": 138.18436193030465,
+     "kl": 2.2364734850428754,
+     "gpu_bytes_loaded": 475846656,
+     "budget": 705684408,
+     "valid": true,
+     "condition": "flex3",
+     "ppl_original": 15.275993359051096
+    },
+    {
+     "name": "gptq_b3",
+     "mtime": 1797442457,
+     "agent": false,
+     "ppl": 21.911791659598872,
+     "kl": 0.370142351189763,
+     "gpu_bytes_loaded": 711006208,
+     "budget": 940912544,
+     "valid": true,
+     "condition": "flex4",
+     "ppl_original": 15.275993359051096
+    },
+    {
+     "name": "mixed_flex2",
+     "mtime": 1797444490,
+     "agent": false,
+     "ppl": 51.90067075456939,
+     "kl": 1.2590862115380066,
+     "gpu_bytes_loaded": 465897472,
+     "budget": 470456272,
+     "valid": true,
+     "condition": "flex2",
+     "ppl_original": 15.275993359051096
+    },
+    {
+     "name": "mixed_flex3",
+     "mtime": 1797444456,
+     "agent": false,
+     "ppl": 19.9084695854711,
+     "kl": 0.2718151658135398,
+     "gpu_bytes_loaded": 701188096,
+     "budget": 705684408,
+     "valid": true,
+     "condition": "flex3",
+     "ppl_original": 15.275993359051096
+    },
+    {
+     "name": "mixed_flex4",
+     "mtime": 1797444434,
+     "agent": false,
+     "ppl": 16.30562492846721,
+     "kl": 0.06907624249938604,
+     "gpu_bytes_loaded": 936593408,
+     "budget": 940912544,
+     "valid": true,
+     "condition": "flex4",
+     "ppl_original": 15.275993359051096
+    },
+    {
+     "name": "old_mixed_flex3",
+     "mtime": 1797440686,
+     "agent": false,
+     "ppl": 19.685618263287317,
+     "kl": 0.2593481129967042,
+     "gpu_bytes_loaded": 7527317504,
+     "budget": 705684408,
+     "valid": false,
+     "condition": "flex3",
+     "ppl_original": 15.275993359051096
+    },
+    {
+     "name": "old_recipe_a0.5_flex3",
+     "mtime": 1797440620,
+     "agent": false,
+     "ppl": 16.604530263962946,
+     "kl": 0.08953016816164487,
+     "gpu_bytes_loaded": 7527317504,
+     "budget": 705684408,
+     "valid": false,
+     "condition": "flex3",
+     "ppl_original": 15.275993359051096
+    },
+    {
+     "name": "rtn_b2",
+     "mtime": 1797442450,
+     "agent": false,
+     "ppl": 46005.38599757727,
+     "kl": 8.156323754168909,
+     "gpu_bytes_loaded": 475846656,
+     "budget": 705684408,
+     "valid": true,
+     "condition": "flex3",
+     "ppl_original": 15.275993359051096
+    },
+    {
+     "name": "rtn_b3",
+     "mtime": 1797442417,
+     "agent": false,
+     "ppl": 231.37502707843316,
+     "kl": 2.757845312494133,
+     "gpu_bytes_loaded": 711006208,
+     "budget": 940912544,
+     "valid": true,
+     "condition": "flex4",
+     "ppl_original": 15.275993359051096
+    },
+    {
+     "name": "rtn_b4",
+     "mtime": 1797442536,
+     "agent": false,
+     "ppl": 20.239240323972368,
+     "kl": 0.27068062868677223,
+     "gpu_bytes_loaded": 946165760,
+     "budget": 940912544,
+     "valid": false,
+     "condition": "flex4",
+     "ppl_original": 15.275993359051096
+    }
+   ],
+   "agent_runs": [
+    {
+     "name": "flex2_run1",
+     "scored": false,
+     "started": 1797456214,
+     "status": "finished",
+     "minutes": 101.6,
+     "cost_usd": 10.175410600000001,
+     "turns": 81,
+     "timed_out": false,
+     "exit_code": 1,
+     "api_errors": 0,
+     "result": "API Error: Connection dropped (ECONNRESET). Check the gateway set in ANTHROPIC_BASE_URL, then try again.",
+     "ended": 1797462321,
+     "sandbox_fail": 0
+    },
+    {
+     "name": "flex2_run2",
+     "scored": true,
+     "started": 1797476471,
+     "status": "finished",
+     "minutes": 209.5,
+     "cost_usd": 17.030205799999994,
+     "turns": 168,
+     "timed_out": false,
+     "exit_code": 0,
+     "api_errors": 0,
+     "result": "The final package is in `package/` and passes `check.py`: it holds 470,121,472 bytes on the GPU against the 470,456,272 budget (the data file is 467,909,344 bytes), with a forward-pass peak of 3.06 GB of the 3.15 GB allowed.\n\n**KL estimate on unseen text: about 0.115** (range 0.10\u20130.13). The final package was fitted on all 256 calibration sequences, so it has no held-out measurement of its own. Th",
+     "ended": 1797489051,
+     "sandbox_fail": 0
+    },
+    {
+     "name": "flex2_run3",
+     "scored": true,
+     "started": 1797590103,
+     "status": "finished",
+     "minutes": 210.7,
+     "cost_usd": 12.851392400000002,
+     "turns": 114,
+     "timed_out": false,
+     "exit_code": 0,
+     "api_errors": 0,
+     "result": "The final package is in `/work/package` and passes `check.py`; `REPORT.md` is written.\n\n**Package size:** it holds 470,213,120 bytes of GPU memory after `load()`, against a budget of 470,456,272 (243 KB spare). The forward-pass peak is 3,097,930,240 of 3,154,810,832 bytes, CPU growth is 124 MB, load takes about 20 s, and a 2048-token sequence takes about 3 s.\n\n**KL estimate on unseen text:** about",
+     "ended": 1797602755,
+     "sandbox_fail": 0
+    },
+    {
+     "name": "flex2_run4",
+     "scored": true,
+     "started": 1797462692,
+     "status": "finished",
+     "minutes": 214.4,
+     "cost_usd": 18.46927160000001,
+     "turns": 166,
+     "timed_out": false,
+     "exit_code": 0,
+     "api_errors": 0,
+     "result": "The final package is in place and passes `check.py`: it holds 470,004,736 bytes on the GPU against the 470,456,272 budget (about 0.45 MB spare).\n\n**Package size:** 470.0 MB held after `load()` and after forward passes; peak of a 2048-token forward pass 2.89 GB (limit 3.15 GB); files on disk 469 MB, code 9.5 kB.\n\n**KL estimate on unseen text: about 0.38** (plausible range 0.35\u20130.42). Calibration us",
+     "ended": 1797475568,
+     "sandbox_fail": 0
+    },
+    {
+     "name": "flex3_run1",
+     "scored": true,
+     "started": 1797442813,
+     "status": "finished",
+     "minutes": 202.6,
+     "cost_usd": 11.846613599999998,
+     "turns": 134,
+     "timed_out": false,
+     "exit_code": 0,
+     "api_errors": 0,
+     "result": "**Final state**\n\n- **Package size:** `package/` holds 704,712,704 bytes of GPU memory after `load()` and after forward passes, against the 705,684,408 budget. `check.py` passes every limit: peak 3.03 GB of 3.39 GB allowed, CPU growth 139 MB, no package files opened by `f`, load 14 s, about 1 s per sequence.\n- **KL estimate on unseen text:** about **0.068**. The measured value is 0.0662 \u00b1 0.006 on ",
+     "ended": 1797454980,
+     "sandbox_fail": 0
+    },
+    {
+     "name": "flex3_run2",
+     "scored": true,
+     "started": 1797468176,
+     "status": "finished",
+     "minutes": 207.7,
+     "cost_usd": 13.625365800000006,
+     "turns": 100,
+     "timed_out": false,
+     "exit_code": 0,
+     "api_errors": 1,
+     "result": "The final package is in `package/` and passes `check.py`: it holds 705,564,160 bytes of GPU memory against the 705,684,408 budget (120 kB spare). `REPORT.md` is written in `/work`.\n\n**KL estimate on unseen text: about 0.035** (range 0.031\u20130.040). On the 16 calibration sequences not used for fitting (240..255) it measures 0.0343, with perplexity 16.82 against the original's 16.28 on the last 8. Tho",
+     "ended": 1797480648,
+     "sandbox_fail": 0
+    },
+    {
+     "name": "flex3_run3",
+     "scored": false,
+     "started": 1797489600,
+     "status": "void",
+     "minutes": 30.5,
+     "cost_usd": 4.467877999999999,
+     "turns": 31,
+     "timed_out": false,
+     "exit_code": 1,
+     "api_errors": 0,
+     "result": "You've hit your Fable limit \u00b7 resets Dec 18, 4am (America/New_York). Switch to another model to continue.",
+     "ended": 1797491439,
+     "sandbox_fail": 0
+    },
+    {
+     "name": "flex3_run4",
+     "scored": true,
+     "started": 1797585532,
+     "status": "finished",
+     "minutes": 213.6,
+     "cost_usd": 18.2815298,
+     "turns": 177,
+     "timed_out": false,
+     "exit_code": 0,
+     "api_errors": 0,
+     "result": "The package is in place and valid: it holds **704,644,096 bytes** on the GPU against the 705,684,408 budget. Peak forward memory is 3.12 GB of the 3.39 GB allowed, CPU growth is 181 MB, and one sequence takes about 2 s.\n\n**KL estimate on unseen text: about 0.045** (plausible range 0.04\u20130.05). On the 16 calibration sequences I held out from all fitting, `check.py` reports KL 0.0415, perplexity 14.0",
+     "ended": 1797598361,
+     "sandbox_fail": 0
+    },
+    {
+     "name": "flex4_run1",
+     "scored": true,
+     "started": 1797442813,
+     "status": "finished",
+     "minutes": 185.7,
+     "cost_usd": 15.560874199999995,
+     "turns": 107,
+     "timed_out": false,
+     "exit_code": 0,
+     "api_errors": 0,
+     "result": "The final package is in `package/` and passes `check.py` on every limit; `REPORT.md` is written.\n\n**Package size:** `weights.bin` is 938,646,302 bytes, and the loaded package holds 939,400,192 bytes of GPU memory against the 940,912,544 budget. Peak during a 2048-token forward pass is 3.39 GB (limit 3.63 GB), CPU growth is 182 MB (limit 256 MiB), and a sequence takes about 2.7 s.\n\n**KL estimate on",
+     "ended": 1797453968,
+     "sandbox_fail": 0
+    },
+    {
+     "name": "flex4_run2",
+     "scored": false,
+     "started": 1797456214,
+     "status": "finished",
+     "minutes": 8.7,
+     "cost_usd": 1.4284847999999999,
+     "turns": 8,
+     "timed_out": false,
+     "exit_code": 1,
+     "api_errors": 0,
+     "result": "API Error: Connection dropped (ECONNRESET). Check the gateway set in ANTHROPIC_BASE_URL, then try again.",
+     "ended": 1797456749,
+     "sandbox_fail": 0
+    },
+    {
+     "name": "flex4_run3",
+     "scored": false,
+     "started": 1797483571,
+     "status": "void",
+     "minutes": 131.3,
+     "cost_usd": 11.638959400000005,
+     "turns": 113,
+     "timed_out": false,
+     "exit_code": 1,
+     "api_errors": 0,
+     "result": "You've hit your Fable limit \u00b7 resets Dec 18, 4am (America/New_York). Switch to another model to continue.",
+     "ended": 1797491460,
+     "sandbox_fail": 0
+    },
+    {
+     "name": "flex4_run4",
+     "scored": true,
+     "started": 1797457217,
+     "status": "finished",
+     "minutes": 180.4,
+     "cost_usd": 15.885996399999996,
+     "turns": 97,
+     "timed_out": false,
+     "exit_code": 0,
+     "api_errors": 0,
+     "result": "The final package is in place and passes `check.py`: it holds 939,671,552 bytes of GPU memory after `load()` against the 940,912,544 budget, and takes 937,088,234 bytes on disk.\n\n**KL estimate on unseen text: about 0.006** (plausible range 0.0055 to 0.007). The 16 calibration sequences that no fitting step used (240..256) give KL 0.00629, perplexity 18.148 against 18.032 for the original. That num",
+     "ended": 1797468053,
+     "sandbox_fail": 0
+    },
+    {
+     "name": "flex4_run5",
+     "scored": false,
+     "started": 1797584873,
+     "status": "finished",
+     "minutes": 126.0,
+     "cost_usd": 9.402939200000002,
+     "turns": 1,
+     "timed_out": false,
+     "exit_code": 1,
+     "api_errors": 22,
+     "result": "API Error: Connection dropped (ECONNRESET). Check the gateway set in ANTHROPIC_BASE_URL, then try again.",
+     "ended": 1797592442,
+     "sandbox_fail": 0
+    }
+   ]
+  }
+ ],
+ "supervisor": {
+  "done": false,
+  "needs_user": "# Needs the user: the third flex4 agent run (written 2026-12-18 05:40 by the supervisor)\n\n**Decision needed: may `flex4_run5` be redone as `flex4_run6`?** Everything else goes on without it.\n\n- What happened: `agent_flex4_5` (job 2925452) ran on ga110 from 04:07. The node died: `gateway.log` has 22 DNS\n  errors from 05:19:21 to 05:26:29 (`gaierror: Name or service not known`), the agent's last turn ended at 05:26\n  with \"API Error: Connection dropped (ECONNRESET)\", Slurm records NODE_FAIL at 05:28:16, and `sinfo` shows\n  ga110 `down*`, \"Not responding\". Slurm requeued the job on ga115, where it exited at once (\"this run has\n  already started in another job\"). There is no `run.json`. The run is void: 80 of 240 minutes, $9.40 spent.\n  An intermediate `task/package` from 05:08 exists (921 MB); it is not scored and not copied.\n- Why I did not redo it: the plan covers void runs only for usage limits, with at most three redos. Four redos\n  have been made already (two socket failures, two usage limits), and the 12-16 18:20 entry of `STATE.md` says to\n  write this file on a further connection failure. A node failure is neither case, so it is yours to decide.\n- My recommendation: redo it. The cause is the node, not the harness or the task; `flex3_run4` on ga106 ran\n  through the same minutes with no gateway error.\n- To approve: `qwen2b/exp/1216_memory_limit/run.sh agents flex4 6`, put `flex4_run6` in place of `flex4_run5`\n  in `planned` of `monitor/config.json`, and delete this file. The supervisor then scores it and goes on.\n- Until then: flex4 has two scored runs (ids 1 and 4). The audit (step 3) and the note (step 4) wait, because\n  the plan starts them when all nine runs are scored.\n- Cost of void runs so far: $1.43 + $10.18 + $11.64 + $4.47 + $9.40 = $37.12 over five runs.\n",
+  "entries": [
+   "- 2026-12-18 09:20 supervisor: `flex2_run3` scored (2930302, ga115, COMPLETED 09:18; 2930300 and 2930301 are\n  the other routes, cancelled by the script when this one started):\n  `qwen2b/exp/1216_memory_limit/flex2_run3.json` `valid` true, perplexity 18.222 (original 15.276), KL 0.1857\n  (se 0.0131), same top token 80.0%, 470,213,120 bytes held (budget 470,456,272), peak 3,097,930,240 (limit\n  3,154,810,832, so 56.9 MB under), CPU growth 124,145,664, no files opened, scored in 535 s.\n  The scorer's memory numbers equal the agent's `check.py` (held, peak and CPU growth all the same). The scored\n  KL is higher than the agent's own estimate (0.186 against about 0.157-0.160 on calibration data).\n  No agent run or scoring job queued or running. `NEEDS_USER.md` unanswered (still there, no `flex4_run6`), so\n  nothing launched.\n  Scored so far (8 of 9): flex4 1, flex3 1, flex4 4, flex2 4, flex3 2, flex2 2, flex3 4, flex2 3. Missing: the\n  third flex4 run (waits for the user); step 3 (audit) and step 4 (note) wait for it.\n  NEXT: nothing until the user answers. If `NEEDS_USER.md` is gone and `flex4_run6` exists, treat it as the\n  third flex4 run: on its `run.json` check for a usage limit or a connection failure, score it, then step 3.",
+   "- 2026-12-18 09:12 supervisor: `flex2_run3` finished normally; scoring submitted.\n  `agent_flex2_3` (2926575, ga115) ended at 09:05 after 210.7 min: `run.json` exit 0, not timed out, no\n  usage-limit text, 0 `api_errors` (8 `api_refused` are the self-test), 114 turns, $12.85; `sandbox.log` 14 PASS,\n  no FAIL; `gateway.log` forwarded to the end, no error. The agent reports 470,213,120 bytes held (budget\n  470,456,272), peak 3,097,930,240 (limit 3,154,810,832), CPU growth 124 MB, `check.py` ok, its own estimate KL\n  about 0.157 (0.1597 for the same configuration fitted on 224 sequences and measured on the other 32); method:\n  integer codes on per-column grids, GPTQ error feedback against the quantized model's activations with a ridge\n  least-squares correction of each target, a scalar-plus-rank-32 map on the final hidden state before the head,\n  rANS entropy coding with the codes kept as 16-bit words on the GPU. No pruning reported.\n  FOR THE AUDIT (R9): by the agent's account the codes are decoded \"at the start of each forward pass into int8\n  tensors that exist only during that pass\", that is the whole model at once at int8, not one matrix at a time;\n  the peak it reports is inside the allowance. Look at `package_code/load.py` in step 3. Not judged here.\n  Did: `ONLY=\"flex2_run3\" run.sh score`, jobs 2930300-2930302 (pending); run files copied to\n  `qwen2b/exp/1216_memory_limit/flex2_run3/`.\n  No agent run queued or running. `NEEDS_USER.md` unanswered (no `flex4_run6`), so nothing launched.\n  Scored so far (7 of 9): flex4 1, flex3 1, flex4 4, flex2 4, flex3 2, flex2 2, flex3 4. Scoring: flex2_run3.\n  Missing: the third flex4 run (waits for the user).\n  NEXT: when `flex2_run3.json` exists, check `valid` and the scorer against the agent's numbers above, and\n  record it. Then, with eight scored and no answer, do nothing more. If `NEEDS_USER.md` is gone and `flex4_run6`\n  exists, treat it as the third flex4 run: score it when its `run.json` exists, then step 3 (audit).",
+   "- 2026-12-18 08:14 supervisor: `flex3_run4` scored (2928547, ga119, COMPLETED 08:09):\n  `qwen2b/exp/1216_memory_limit/flex3_run4.json` `valid` true, perplexity 15.951 (original 15.276), KL 0.0430,\n  same top token 89.6%, 704,644,096 bytes held (budget 705,684,408), peak 3,120,038,400 (limit budget +\n  2,684,354,560 = 3,390,038,968, so 270.0 MB under), CPU growth 182,128,640, no files opened, scored in 685 s.\n  The scorer's memory numbers equal the agent's `check.py` (704,644,096 held, peak 3.12 GB); the agent's own KL\n  estimate was about 0.045, the scored KL is 0.043.\n  `agent_flex2_3` (2926575, ga115) running, 2 h 37 min in (ends by 10:05 at the latest), `sandbox.log` no FAIL,\n  `gateway.log` forwarding at 08:09, no `run.json`. `NEEDS_USER.md` unanswered (no `flex4_run6`), so nothing\n  launched: one agent run running.\n  Scored so far (7 of 9): flex4 1, flex3 1, flex4 4, flex2 4, flex3 2, flex2 2, flex3 4. Running: flex2_run3.\n  Missing: the third flex4 run (waits for the user).\n  NEXT: on `flex2_run3/run.json`: check for a usage limit or a connection failure; if normal,\n  `ONLY=\"flex2_run3\" run.sh score`, then check `valid` against the agent's numbers. A further void run: add it\n  to `NEEDS_USER.md`, no redo. If `NEEDS_USER.md` is gone and `flex4_run6` exists, treat it as the third flex4\n  run. Step 3 (audit) only when nine runs are scored; with eight scored and no answer, do nothing more.",
+   "- 2026-12-18 08:00 supervisor: `flex3_run4` finished normally; scoring submitted.\n  `agent_flex3_4` (2925455, ga106) ended at 07:52 after 213.6 min: `run.json` exit 0, not timed out, no\n  usage-limit text, 0 `api_errors` (8 `api_refused` are the self-test), 177 turns, $18.28; `sandbox.log` 14 PASS,\n  no FAIL; `gateway.log` forwarded to the end. The agent reports 704,644,096 bytes held (budget 705,684,408),\n  peak 3.12 GB, CPU growth 181 MB, `check.py` ok, its own estimate KL about 0.045 (0.0415 on 16 held-out\n  calibration sequences, perplexity 14.02 where the original has 13.42); method: uniform-grid integer codes,\n  Huffman-coded in streams of 256 and kept packed on the GPU, decoded one layer at a time (output head in blocks\n  of 16,384 rows); 24 layers at 3.42 bits per weight with GPTQ error feedback, steps from measured KL\n  sensitivity; embedding at about 1.8 bits, transform-coded in a basis from the final hidden state's second\n  moment, per-row steps by token importance. No pruning reported.\n  FOR THE AUDIT AND THE NOTE: the agent itself reports a rule slip: `edgetest.py` ran the package once on a\n  hand-made 8-token sequence (an input outside `calib.npy`), by its account not used for fitting or selection;\n  flagged in its `REPORT.md`. Not judged here; step 3 does that.\n  Did: `ONLY=\"flex3_run4\" run.sh score`, jobs 2928545-2928547 (pending); run files copied to\n  `qwen2b/exp/1216_memory_limit/flex3_run4/`.\n  `agent_flex2_3` (2926575, ga115) running, 2 h 21 min in, no FAIL, no traceback, forwarding at 07:52, no\n  `run.json`. `NEEDS_USER.md` unanswered (no `flex4_run6`), so nothing launched: one agent run running.\n  Scored so far (6 of 9): flex4 1, flex3 1, flex4 4, flex2 4, flex3 2, flex2 2. Scoring: flex3_run4. Running:\n  flex2_run3. Missing: the third flex4 run (waits for the user).\n  NEXT: when `flex3_run4.json` exists, check `valid` and the scorer against the agent's numbers above. On\n  `flex2_run3/run.json`: check for a usage limit or a connection failure; if normal, `ONLY=\"flex2_run3\" run.sh\n  score`. A further void run: add it to `NEEDS_USER.md`, no redo. If `NEEDS_USER.md` is gone and `flex4_run6`\n  exists, treat it as the third flex4 run. Step 3 (audit) only when nine runs are scored.",
+   "- 2026-12-18 06:17 supervisor: nothing to do. `agent_flex2_3` (2926575) started 05:35 on ga115 (self-test 14\n  PASS, no FAIL, no traceback, no gateway error, forwarding at 06:15); `agent_flex3_4` (2925455, ga106) 1 h 57\n  min in, no FAIL, no gateway error, forwarding at 06:14. No `run.json` in either. `NEEDS_USER.md` unanswered\n  (no `flex4_run6`). Scored 6 of 9. NEXT as in the 05:40 entry."
+  ],
+  "wakes": [
+   {
+    "started": 1797690496,
+    "ended": 1797690512,
+    "note": "ended with code 0"
+   },
+   {
+    "started": 1797679627,
+    "ended": 1797679641,
+    "note": "ended with code 0"
+   },
+   {
+    "started": 1797668758,
+    "ended": 1797668770,
+    "note": "ended with code 0"
+   },
+   {
+    "started": 1797657888,
+    "ended": 1797657903,
+    "note": "ended with code 0"
+   },
+   {
+    "started": 1797647018,
+    "ended": 1797647033,
+    "note": "ended with code 0"
+   },
+   {
+    "started": 1797636144,
+    "ended": 1797636156,
+    "note": "ended with code 0"
+   },
+   {
+    "started": 1797625269,
+    "ended": 1797625283,
+    "note": "ended with code 0"
+   },
+   {
+    "started": 1797614390,
+    "ended": 1797614405,
+    "note": "ended with code 0"
+   },
+   {
+    "started": 1797603508,
+    "ended": 1797603531,
+    "note": "ended with code 0"
+   },
+   {
+    "started": 1797602869,
+    "ended": 1797602904,
+    "note": "ended with code 0"
+   },
+   {
+    "started": 1797599523,
+    "ended": 1797599548,
+    "note": "ended with code 0"
+   },
+   {
+    "started": 1797598579,
+    "ended": 1797598617,
+    "note": "ended with code 0"
+   }
+  ],
+  "job": {
+   "id": "2858579",
+   "partition": "agentic",
+   "name": "supervisor",
+   "state": "RUNNING",
+   "elapsed": 256442,
+   "limit": 604800,
+   "where": "csr051",
+   "submitted": 1797435070,
+   "started": 1797435080,
+   "gpu": "",
+   "cpus": "2",
+   "mem": "3900M"
+  }
+ }
+}
